@@ -1,6 +1,7 @@
 # Welcome to the MX·Link·XP Wiki! 🖥️🐧🪟
 
 **MX·Link·XP** is a smart integration layer between a modern **Linux desktop** and a legacy **Windows XP environment** — allowing you to run each task on the platform where it performs best.
+![Tux walk on the bliss (square)](https://github.com/user-attachments/assets/3f9c34ab-f7b9-4013-8b9f-d92a958ccec6)
 
 ---
 
