@@ -94,6 +94,83 @@ MX·Link·XP is a bridge between eras — not a compromise.
 - [Source Code](https://github.com/askofinland/mx-link-xp/tree/main)
 
 ---
+# 🐞 Known Issues in Version v1.01 (fixed in v1.02)
+
+This page documents known bugs in version **v1.01** of **MX·Link·XP** and how to work around them manually.  
+These bugs have been fixed in **v1.02** and later.
+
+---
+
+## ❌ 1. `iniwriter` fails unless run with `sudo`
+
+### 🧠 Cause:
+The file `/usr/bin/iniwriter` is installed, but lacks executable permissions for non-root users.  
+As a result, the Linux-side tools cannot update `aja.ini` without root privileges.
+
+### ✅ Manual Fix:
+
+Run the following command once in your terminal:
+
+```bash
+sudo chmod 755 /usr/bin/iniwriter
+```
+
+This gives execute permission to all users and allows the tool to be used without `sudo`.
+
+---
+
+## ❌ 2. `xpserv.exe` is not copied to the Windows XP Startup folder
+
+After rebooting, open Task Manager in Windows XP (Ctrl+Alt+Del → Task Manager), and check under the Processes tab.
+
+You should see:
+
+xpserv.exe
+
+If it's missing, make sure the file exists in the Startup folder.
+
+### 🧠 Cause:
+The XP-side installer calls a function (`KopioiKäynnistykseen`) which attempts to copy `xpserv.exe` to the common Startup folder.  
+However, the internal logic uses local `lähde` / `kohde` variables, which do not affect the actual copy command in the main function.
+
+As a result, the file is **not copied**, and `xpserv.exe` does **not start automatically** on XP boot.
+
+### ✅ Manual Fix (on Windows XP):
+
+1. Open your shared folder in Windows XP:
+   ```
+   Z:\MXP\xpserv\
+   ```
+
+2. Copy the file:
+   ```
+   xpserv.exe
+   ```
+
+3. Paste it into the Startup folder:
+   ```
+   C:\Documents and Settings\All Users\Start Menu\Programs\Startup\
+   ```
+
+4. Reboot the XP virtual machine.  
+   `xpserv.exe` will now run automatically on startup.
+
+---
+
+## ✅ These issues are resolved in version v1.02
+
+- Linux installer now sets correct permissions with:
+  ```bash
+  chmod 755 /usr/bin/ajavahti /usr/bin/iniwriter /usr/bin/xpasso
+  ```
+
+- XP installer now copies `xpserv.exe` directly into the startup folder using reliable shared logic.
+
+---
+
+🧠 If you encounter any other issues, please report them via GitHub Issues.  
+Thanks for helping make **MX·Link·XP** better!
+
 
 ## 💸 Support the Project
 
@@ -108,3 +185,4 @@ Thank you! 🙏
 ---
 
 Made with ❤️ by someone who still enjoys XP — but lives in Linux.
+
