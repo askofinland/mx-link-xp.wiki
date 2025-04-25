@@ -52,6 +52,7 @@ In VirtualBox:
 2. 🐧 **Run Linux installer:**  
    ```bash
    cd ~/MXP/setup
+   chmod +x install.sh
    ./install.sh
    ```
 
