@@ -51,10 +51,11 @@ In VirtualBox:
 
 2. 🐧 **Run Linux installer:**  
    ```bash
-   cd ~/MXP/setup
-   chmod +x install.sh
-   ./install.sh
-   ```
+cd ~/MXP/
+chmod +x ~/MXP/setup/install.sh
+~/MXP/setup/install.sh
+```
+
 
 3. 🖥️ **Set up VirtualBox XP VM:**
    - Enable shared folder `/home/user` as `user`
