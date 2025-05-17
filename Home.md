@@ -107,13 +107,25 @@ This guide shows how to set up **MX·Link·XP** from scratch.
 2. Download the **Debian 12 (bookworm)** `.deb` installer  
 3. Also download the **Extension Pack**
 
-4. Open your **Downloads** folder:
-   - Double-click the `.deb` file → it opens the installer
-   - Click **Install** and wait until it's done
+Open your **Downloads** folder:
 
-5. Then **double-click the Extension Pack** file  
-   - VirtualBox opens and prompts for installation  
-   - Accept the license and click **Install**
+- Double-click the `.deb` file → it opens the installer
+- Click **Install** and wait until it's done
+- Then double-click the **Extension Pack** file
+
+- VirtualBox opens and prompts for installation  
+- Accept the license and click **Install**
+
+---
+
+📦 **Final step (required once):**  
+Open a terminal and add your user to the `vboxusers` group:
+
+```bash
+sudo usermod -aG vboxusers yourusername
+```
+
+> 🔄 Then log out and back in (or reboot) to apply the group change.
 
 ---
 
@@ -178,7 +190,14 @@ Inside Windows XP:
 
 ---
 
-> 🧠 For advanced info, see: [`setup/setup.md`](https://github.com/askofinland/mx-link-xp/blob/main/setup/setup.md)
+## 💸 Support the Project
+
+If you find this project useful and want to support its development,  
+you can send a donation via PayPal to:
+
+**askofinland@live.com**
+
+Thank you! 🙏
 
 
 
